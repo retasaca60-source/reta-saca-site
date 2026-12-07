@@ -677,6 +677,10 @@
 }
 /* ── Estadísticas ───────────────────────────────────────────────────── */
 
+/* La página aparte (/estadisticas): sin barra lateral, todo el ancho para el estudio. */
+.panel.panel-solo{ display:block; overflow-y:auto; }
+.solo-barra{ justify-content:flex-start; }
+.solo-sello{ display:block; margin-right:auto; }
 .estadisticas{ max-width:1120px; }
 .est-kpis{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; }
 .est-kpi{ display:flex; flex-direction:column; gap:6px; }

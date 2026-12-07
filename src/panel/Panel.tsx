@@ -7,18 +7,18 @@
 // en panel.css y los datos llegan del servicio (contrato.ts). Lo que no se
 // cambia sin revisar RESERVAS.md es QUÉ puede hacer cada rol.
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
 import { servicio, servicioSimulado, type Usuario } from '../datos'
-import { mensajeDeError, usarDatos } from '../mecanismos/datos/usarDatos'
+import { usarDatos } from '../mecanismos/datos/usarDatos'
 import { identificarUsuario } from '../mecanismos/vigilancia/vigilancia'
 import { Caja } from './Caja'
 import { Configuracion } from './Configuracion'
 import { Hoy } from './Hoy'
 import { RelojDePrueba } from './RelojDePrueba'
 import { SimularReserva } from './SimularReserva'
-import { IconoAjustes, IconoCaja, IconoEstadisticas, IconoMesas, IconoSalir, IconoSemana } from './iconos'
-import { Estadisticas } from './Estadisticas'
+import { IconoAjustes, IconoCaja, IconoMesas, IconoSalir, IconoSemana } from './iconos'
+import { Entrar } from './Entrar'
 import { Semana } from './Semana'
 import './panel.css'
 import { BotonTema } from './BotonTema'
@@ -88,13 +88,6 @@ function Marco({ usuario }: { usuario: Usuario }) {
             <IconoCaja />
             Caja
           </NavLink>
-          {/* Solo el dueño: el ingreso y los clientes del negocio no son de recepción. */}
-          {esDueno && (
-            <NavLink to="/panel/estadisticas">
-              <IconoEstadisticas />
-              Análisis
-            </NavLink>
-          )}
           {esDueno && (
             <NavLink to="/panel/configuracion">
               <IconoAjustes />
@@ -141,80 +134,10 @@ function Marco({ usuario }: { usuario: Usuario }) {
             <Route index element={<Hoy />} />
             <Route path="semana" element={<Semana />} />
             <Route path="caja" element={<Caja />} />
-            <Route path="estadisticas" element={esDueno ? <Estadisticas /> : <p>Solo el dueño puede ver las estadísticas.</p>} />
             <Route path="configuracion" element={esDueno ? <Configuracion /> : <p>Solo el dueño puede cambiar la configuración.</p>} />
           </Routes>
         </main>
       </div>
-    </div>
-  )
-}
-
-function Entrar() {
-  const [usuario, setUsuario] = useState('')
-  const [contrasena, setContrasena] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [enviando, setEnviando] = useState(false)
-
-  const entrar = async (c = usuario, p = contrasena) => {
-    setEnviando(true)
-    setError(null)
-    try {
-      await servicio.iniciarSesion(c, p)
-    } catch (e) {
-      setError(mensajeDeError(e))
-      setEnviando(false)
-    }
-  }
-
-  return (
-    <div className="panel-entrada">
-      <form
-        className="panel-tarjeta panel-entrar"
-        onSubmit={(e) => {
-          e.preventDefault()
-          entrar()
-        }}
-      >
-        <div className="panel-marca">
-          {/* El mismo logo que ve el cliente; con el tema claro, la versión de letras negras. */}
-          <img className="logo-para-oscuro" src="/imagenes/logo-completo.png" alt="Reta Saca" width="128" height="80" />
-          <img className="logo-para-claro" src="/imagenes/logo-completo-claro.png" alt="Reta Saca" width="128" height="80" />
-          <small>panel</small>
-        </div>
-        <label>
-          Usuario
-          <input
-            type="text"
-            autoComplete="username"
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            value={usuario}
-            onChange={(e) => setUsuario(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          Contraseña
-          <input type="password" autoComplete="current-password" value={contrasena} onChange={(e) => setContrasena(e.target.value)} />
-        </label>
-        {error && <p className="panel-error">{error}</p>}
-        <button type="submit" className="panel-boton primario" disabled={enviando}>
-          Entrar
-        </button>
-        {servicioSimulado && (
-          <div className="panel-demo-entrar">
-            <p>Demostración: la contraseña no se revisa. Entra como:</p>
-            <button type="button" className="panel-boton" onClick={() => entrar('recepcion', '')}>
-              Recepción
-            </button>
-            <button type="button" className="panel-boton" onClick={() => entrar('hugo', '')}>
-              Hugo (dueño)
-            </button>
-          </div>
-        )}
-      </form>
     </div>
   )
 }

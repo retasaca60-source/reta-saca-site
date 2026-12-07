@@ -7,6 +7,7 @@
 //   /privacidad    aviso de privacidad
 //   /politicas     políticas del negocio y reglas de cada juego
 //   /panel/…       panel del negocio (recepción y dueño)
+//   /estadisticas  el estudio del negocio, aparte del panel (solo el dueño)
 //
 // Las páginas se cargan por separado (lazy): quien reserva desde el teléfono
 // no descarga el panel.
@@ -26,6 +27,7 @@ const PagoSimulado = lazy(conRecarga(() => import('../pantallas/pago-simulado/Pa
 const Privacidad = lazy(conRecarga(() => import('../pantallas/privacidad/Privacidad')))
 const Politicas = lazy(conRecarga(() => import('../pantallas/politicas/Politicas')))
 const Panel = lazy(conRecarga(() => import('../panel/Panel')))
+const PaginaEstadisticas = lazy(conRecarga(() => import('../estadisticas/PaginaEstadisticas')))
 
 export default function App() {
   return (
@@ -43,6 +45,7 @@ export default function App() {
             <Route path="*" element={<NoExiste />} />
           </Route>
           <Route path="panel/*" element={<Panel />} />
+          <Route path="estadisticas" element={<PaginaEstadisticas />} />
         </Routes>
       </Suspense>
       </LimiteDeErrores>

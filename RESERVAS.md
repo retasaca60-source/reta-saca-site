@@ -433,7 +433,9 @@ quién marcó cada pago y se le puede quitar el acceso a quien ya no trabaje ah�
 
 ### Estadísticas (solo Hugo)
 
-Desde el 06/12/2026, la sección **Análisis** del panel estudia el negocio con
+Desde el 06/12/2026, la página **retasaca.com/estadisticas**, aparte del panel
+y del sitio de reservas (se abre en su propia pestaña y entra solo el dueño),
+estudia el negocio con
 las reservas reales (desde el 26/10/2026; lo de antes fueron pruebas). Sigue el
 método del *revenue management* (Kimes, Cornell): lo que se vende es tiempo de
 mesa, y el número central es el **ingreso por mesa-hora disponible**. Enseña:
