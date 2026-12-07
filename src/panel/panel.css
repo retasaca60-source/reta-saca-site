@@ -675,6 +675,58 @@
 :root[data-theme="light"] .panel .segmentado button.activo{
   box-shadow:0 6px 14px -10px rgba(255,170,0,.9);
 }
+/* ── Estadísticas ───────────────────────────────────────────────────── */
+
+.estadisticas{ max-width:1120px; }
+.est-kpis{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; }
+.est-kpi{ display:flex; flex-direction:column; gap:6px; }
+.est-kpi small{ color:var(--ink-soft); font-size:13px; }
+.est-kpi strong{ font-size:1.9rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+/* La única tarjeta oscura: el indicador central. */
+/* La única tarjeta de color: el indicador central. En el color de la casa
+   y no en el carbón de "silla", que en el tema oscuro es el mismo del fondo. */
+.est-kpi.oscura{ background:var(--oro); color:var(--sobre-marca); }
+.est-kpi.oscura small, .est-kpi.oscura summary, .est-kpi.oscura p{ color:var(--sobre-marca); opacity:.85; }
+.est-kpi.oscura .est-cambio{ color:var(--sobre-marca); }
+.estadisticas .segmentado{ flex-wrap:wrap; }
+.est-cambio{ font-size:13px; font-weight:700; }
+.est-cambio.sube{ color:var(--teal); }
+.est-cambio.baja{ color:var(--accent); }
+.est-kpi details{ font-size:12px; color:var(--ink-faint); }
+.est-kpi summary{ cursor:pointer; min-height:28px; display:flex; align-items:center; }
+.est-kpi details p{ margin:4px 0 0; line-height:1.4; }
+.est-datos{ margin-top:14px; background:var(--surface); border-radius:18px; padding:4px 18px; box-shadow:var(--shadow); }
+
+.est-barras{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.est-barras li{ display:grid; grid-template-columns:minmax(120px, 34%) minmax(0,1fr) auto; gap:12px; align-items:center; font-size:14px; }
+.est-barra{ height:10px; border-radius:999px; background:var(--surface-2); overflow:hidden; }
+.est-barra span{ display:block; height:100%; border-radius:999px; background:var(--grafica); }
+.est-barra-texto{ color:var(--ink-soft); font-size:13px; white-space:nowrap; }
+
+/* El mapa de calor: el color crece con la ocupación (--nivel de 0 a 1). */
+.calor-marco{ overflow-x:auto; margin-top:12px; background:var(--surface); border-radius:18px; padding:12px; box-shadow:var(--shadow); }
+.calor{ border-collapse:separate; border-spacing:3px; font-size:12px; font-variant-numeric:tabular-nums; }
+.calor th{ color:var(--ink-faint); font-weight:600; padding:2px 4px; white-space:nowrap; }
+.calor td{
+  min-width:44px; height:36px; text-align:center; border-radius:8px; color:var(--ink);
+  background:color-mix(in srgb, var(--oro) calc(var(--nivel, 0) * 100%), var(--surface-2));
+}
+.calor td.calor-cerrado{ background:repeating-linear-gradient(-45deg, var(--surface-2) 0 4px, var(--surface) 4px 8px); }
+
+.est-recs{ list-style:none; margin:0 0 10px; padding:0; display:flex; flex-direction:column; gap:10px; }
+.est-rec{ display:flex; flex-direction:column; gap:4px; box-shadow:inset 4px 0 0 var(--ink-faint), var(--shadow); }
+.est-rec.precio{ box-shadow:inset 4px 0 0 var(--teal), var(--shadow); }
+.est-rec.promocion{ box-shadow:inset 4px 0 0 var(--warn), var(--shadow); }
+.est-rec.pago, .est-rec.clientes{ box-shadow:inset 4px 0 0 var(--accent), var(--shadow); }
+.est-rec small{ color:var(--ink-soft); font-size:13px; }
+
+@media (max-width:720px){
+  .est-kpis{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  .est-kpi strong{ font-size:1.4rem; }
+  .est-barras li{ grid-template-columns:minmax(0,1fr) auto; }
+  .est-barra{ grid-column:1 / -1; grid-row:2; }
+}
+
 /* ── Teléfono ──────────────────────────────────────────────────────────── */
 
 /* La hoja de la mesa solo existe en el teléfono; en la laptop la mesa tocada

@@ -33,6 +33,13 @@ export const IconoAjustes = (p: Props) => (
   </svg>
 )
 
+/** Estadísticas: barras que suben. */
+export const IconoEstadisticas = (p: Props) => (
+  <svg {...base} {...p}>
+    <path d="M4 20h16M7 16v-4M12 16V7M17 16v-7" />
+  </svg>
+)
+
 export const IconoSalir = (p: Props) => (
   <svg {...base} {...p}>
     <path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M10 16l-4-4 4-4M6 12h10" />

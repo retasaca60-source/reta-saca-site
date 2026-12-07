@@ -17,7 +17,8 @@ import { Configuracion } from './Configuracion'
 import { Hoy } from './Hoy'
 import { RelojDePrueba } from './RelojDePrueba'
 import { SimularReserva } from './SimularReserva'
-import { IconoAjustes, IconoCaja, IconoMesas, IconoSalir, IconoSemana } from './iconos'
+import { IconoAjustes, IconoCaja, IconoEstadisticas, IconoMesas, IconoSalir, IconoSemana } from './iconos'
+import { Estadisticas } from './Estadisticas'
 import { Semana } from './Semana'
 import './panel.css'
 import { BotonTema } from './BotonTema'
@@ -87,6 +88,13 @@ function Marco({ usuario }: { usuario: Usuario }) {
             <IconoCaja />
             Caja
           </NavLink>
+          {/* Solo el dueño: el ingreso y los clientes del negocio no son de recepción. */}
+          {esDueno && (
+            <NavLink to="/panel/estadisticas">
+              <IconoEstadisticas />
+              Análisis
+            </NavLink>
+          )}
           {esDueno && (
             <NavLink to="/panel/configuracion">
               <IconoAjustes />
@@ -133,6 +141,7 @@ function Marco({ usuario }: { usuario: Usuario }) {
             <Route index element={<Hoy />} />
             <Route path="semana" element={<Semana />} />
             <Route path="caja" element={<Caja />} />
+            <Route path="estadisticas" element={esDueno ? <Estadisticas /> : <p>Solo el dueño puede ver las estadísticas.</p>} />
             <Route path="configuracion" element={esDueno ? <Configuracion /> : <p>Solo el dueño puede cambiar la configuración.</p>} />
           </Routes>
         </main>

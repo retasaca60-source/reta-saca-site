@@ -431,6 +431,19 @@ quién marcó cada pago y se le puede quitar el acceso a quien ya no trabaje ah�
 - Cambiar el **horario** semanal y marcar **días cerrados**.
 - Dar de alta y quitar usuarios de recepción.
 
+### Estadísticas (solo Hugo)
+
+Desde el 06/12/2026, la sección **Análisis** del panel estudia el negocio con
+las reservas reales (desde el 26/10/2026; lo de antes fueron pruebas). Sigue el
+método del *revenue management* (Kimes, Cornell): lo que se vende es tiempo de
+mesa, y el número central es el **ingreso por mesa-hora disponible**. Enseña:
+ocupación e ingreso con su cambio contra el periodo anterior, cada juego por
+separado, un mapa de ocupación por día y hora, qué compran, con cuánta
+anticipación reservan, cuántos clientes regresan, lo que se pierde (apartados sin
+pagar, cancelaciones, no llegaron) y la tendencia semanal con un pronóstico.
+Al final, recomendaciones con el dato en que se apoyan. Con pocos datos dice
+"no concluyente". Las cuentas están en `src/negocio/estadisticas.ts`.
+
 ### Reglas del panel
 
 - Si Hugo quita mesas y en algún horario ya hay más reservas que mesas, el
@@ -616,6 +629,7 @@ cambia, se agrega una línea nueva con la fecha; no se borra la anterior.
 | 25/10/2026 | Los dos juegos solo 30 min o 1 h: Ping Pong $100 / $150; Cornhole $160 / $280 y para 2 personas $120 / $180. Sin hora y media ni 2 horas | El volante del negocio. Se venden igual en línea que en el local; más tiempo es tiempo extra y se cobra aparte en el local. Ese mismo día se había puesto Cornhole en 1 h / 90 min por un mensaje; el volante es lo que vale. |
 | 25/10/2026 | Sin promociones | Lo decidió el negocio. Se apaga en Ajustes en vez de borrarse, por si regresa; las reservas ya hechas con promo conservan su precio. |
 | 22/10/2026 | En línea: 1 h, hora y media o 2 h, empezando a la hora o a la media; para hoy, hasta la hora de inicio | Lo pidió Hugo. Lo que quería quitar el 21/10 era solo la media hora; las medias horas de inicio (5:30, 6:30…) y la hora y media regresan. El corte de 30 min escondía horarios que sí quería vender. |
+| 06/12/2026 | Panel de estadísticas para el dueño, con datos desde el 26/10/2026 | Lo pidió el negocio para decidir con datos. Lo de antes del 26/10 eran pruebas y se deja fuera. Solo el dueño lo ve: trae el ingreso y los clientes del negocio. |
 | 23/11/2026 | Levantar mesa: el grupo que deja de jugar antes libera la mesa desde ese momento; no se devuelve nada; en el primer juego de un combo se libera también el segundo | Lo pidió el negocio. Antes la mesa seguía ocupada hasta su hora aunque ya no hubiera nadie, y el aviso de tiempo cumplido solo se quitaba en el aparato donde se tocaba. |
 | 17/11/2026 | Combo: 30 min de Cornhole y 30 de Ping Pong, uno tras otro, por $200; el cliente escoge cuál va primero; palas extra aparte; todos los días, en línea y en el local | Lo puso Hugo. Cada media hora es una reserva de su juego, amarrada a la otra: así el plano, las mesas, la alarma y la caja funcionan igual, y una mesa no se vende dos veces. El cobro completo va en el primer turno. |
 | 18/11/2026 | Lo del local (la caja y el tiempo extra) no mira el horario: se cobra y se extiende a cualquier hora, hasta las 12 de la noche. Lo que se reserva en línea sigue el horario | Lo pidió el negocio: después de las 10 la caja ya no dejaba registrar a quien seguía jugando. La medianoche es el tope porque una reserva vive en un solo día. |
