@@ -717,13 +717,6 @@
 }
 .calor td.calor-cerrado{ background:repeating-linear-gradient(-45deg, var(--surface-2) 0 4px, var(--surface) 4px 8px); }
 
-.est-recs{ list-style:none; margin:0 0 10px; padding:0; display:flex; flex-direction:column; gap:10px; }
-.est-rec{ display:flex; flex-direction:column; gap:4px; box-shadow:inset 4px 0 0 var(--ink-faint), var(--shadow); }
-.est-rec.precio{ box-shadow:inset 4px 0 0 var(--teal), var(--shadow); }
-.est-rec.promocion{ box-shadow:inset 4px 0 0 var(--warn), var(--shadow); }
-.est-rec.pago, .est-rec.clientes{ box-shadow:inset 4px 0 0 var(--accent), var(--shadow); }
-.est-rec small{ color:var(--ink-soft); font-size:13px; }
-
 @media (max-width:720px){
   .est-kpis{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
   .est-kpi strong{ font-size:1.4rem; }

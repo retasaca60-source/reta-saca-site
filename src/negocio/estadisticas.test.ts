@@ -8,7 +8,6 @@ import {
   perdidas,
   periodoAnterior,
   pronostico,
-  recomendaciones,
   reservasReales,
   resumen,
   resumenPorJuego,
@@ -136,15 +135,5 @@ describe('estadísticas del negocio', () => {
     expect(p.esperado).toBeCloseTo(1100)
     expect(p.minimo).toBeCloseTo(1000)
     expect(p.maximo).toBeCloseTo(1200)
-  })
-
-  it('recomienda subir precio donde casi se llena y promoción donde no se vende, solo con 3 días de muestra', () => {
-    const lunes = ['2026-11-02', '2026-11-09', '2026-11-16']
-    const llenas = lunes.flatMap((f) => Array.from({ length: 6 }, () => reserva({ fecha: f, inicio: h(20) })))
-    const r = recomendaciones(C, llenas, { desde: lunes[0], hasta: lunes[2] })
-    expect(r.some((x) => x.tipo === 'precio' && x.texto.includes('lunes a las 8 PM'))).toBe(true)
-    expect(r.some((x) => x.tipo === 'promocion' && x.texto.includes('lunes a las 5 PM'))).toBe(true)
-    // Con un solo lunes no hay recomendación.
-    expect(recomendaciones(C, llenas.slice(0, 6), DIA)).toEqual([])
   })
 })

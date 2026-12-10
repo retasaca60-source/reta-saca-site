@@ -443,7 +443,7 @@ ocupación e ingreso con su cambio contra el periodo anterior, cada juego por
 separado, un mapa de ocupación por día y hora, qué compran, con cuánta
 anticipación reservan, cuántos clientes regresan, lo que se pierde (apartados sin
 pagar, cancelaciones, no llegaron) y la tendencia semanal con un pronóstico.
-Al final, recomendaciones con el dato en que se apoyan. Con pocos datos dice
+Con pocos datos dice
 "no concluyente". Las cuentas están en `src/negocio/estadisticas.ts`.
 
 ### Reglas del panel

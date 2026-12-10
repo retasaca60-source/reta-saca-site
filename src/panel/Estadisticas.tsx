@@ -4,8 +4,8 @@
 //
 // El orden sigue al tablero de indicadores clásico: primero los 5 números que
 // resumen el negocio (con su cambio contra el periodo anterior), después de
-// dónde sale cada uno (juegos, horas, qué compran, clientes, pérdidas), la
-// tendencia y, al final, qué hacer. Cada bloque dice con cuántos datos se
+// dónde sale cada uno (juegos, horas, qué compran, clientes, pérdidas) y la
+// tendencia. Cada bloque dice con cuántos datos se
 // calculó; con pocos, dice "no concluyente" en vez de presumir una conclusión.
 
 import { useState } from 'react'
@@ -22,7 +22,6 @@ import {
   perdidas,
   periodoAnterior,
   pronostico,
-  recomendaciones,
   reservasReales,
   resumen,
   resumenPorJuego,
@@ -70,7 +69,6 @@ export function Estadisticas() {
   const pe = perdidas(reservas, periodo)
   const sem = semanas(config, reservas, hoy)
   const pr = pronostico(config, reservas, hoy)
-  const recs = recomendaciones(config, reservas, periodo)
   const celdas = mapaDeCalor(config, reservas, periodo, juego === 'todos' ? undefined : juego)
   const horas = [...new Set(celdas.map((c) => c.hora))].sort((a, b) => a - b)
 
@@ -148,7 +146,10 @@ export function Estadisticas() {
             })}
           </tbody>
         </table>
-        <p className="nota">El combo se reparte entre los dos juegos según lo que costaría cada media hora por separado.</p>
+        <p className="nota">
+          El combo se reparte entre los dos juegos según lo que costaría cada media hora por separado. Las horas disponibles se calculan con el horario y las
+          mesas de hoy: si cambiaron durante el periodo, la ocupación de antes es aproximada.
+        </p>
       </section>
 
       {/* ── Mapa de calor ── */}
@@ -274,25 +275,6 @@ export function Estadisticas() {
         )}
       </section>
 
-      {/* ── Qué hacer ── */}
-      <section className="panel-seccion">
-        <h2>Qué hacer</h2>
-        {recs.length === 0 ? (
-          <p className="nota">Todavía no hay suficiente muestra para recomendar algo con seguridad (se pide al menos 3 días iguales por hora, o {MUESTRA_MINIMA} casos).</p>
-        ) : (
-          <ul className="est-recs">
-            {recs.map((x) => (
-              <li key={x.texto} className={`panel-tarjeta est-rec ${x.tipo}`}>
-                <strong>{x.texto}</strong>
-                <small>{x.evidencia}</small>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="nota">
-          Las horas disponibles se calculan con el horario y las mesas de hoy: si cambiaron durante el periodo, la ocupación de antes es aproximada.
-        </p>
-      </section>
     </div>
   )
 }
