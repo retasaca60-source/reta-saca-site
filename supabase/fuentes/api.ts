@@ -12,7 +12,8 @@
 import postgres from 'npm:postgres@3.4.9'
 import { createClient } from 'npm:@supabase/supabase-js@2.117.2'
 import { correoInterno } from '../../src/datos/usuarios'
-import { atender, registrarPagoEnLinea, type Entorno, type Peticion } from '../../src/servidor/api'
+import { atender, registrarPagoEnLinea, ventasDelMes, type Entorno, type Peticion } from '../../src/servidor/api'
+import { ErrorDeDatos } from '../../src/negocio/errores'
 import { clipReal } from './clip'
 import { repositorioPostgres } from './postgres'
 
@@ -69,9 +70,15 @@ function sitioDe(peticion: Request): string {
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info, x-llave-widget',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 }
+
+/**
+ * La llave del widget de ventas del mes (ver ventasDelMes). La pone el dueño
+ * como secreto en Supabase; sin ella, el widget no tiene a qué preguntar.
+ */
+const llaveWidget = Deno.env.get('WIDGET_LLAVE')
 
 const responder = (cuerpo: unknown, estado = 200) =>
   new Response(JSON.stringify(cuerpo), { status: estado, headers: { ...CORS, 'Content-Type': 'application/json' } })
@@ -147,6 +154,21 @@ async function avisoDeClip(peticion: Request, entorno: Entorno): Promise<Respons
 
 Deno.serve(async (peticion) => {
   if (peticion.method === 'OPTIONS') return new Response('ok', { headers: CORS })
+  const direccion = new URL(peticion.url)
+  // El widget del teléfono lee con GET. La llave va de preferencia en el
+  // encabezado x-llave-widget; en la dirección (?llave=) solo si el widget no
+  // puede mandar encabezados: ahí queda en los registros, y por eso esa llave
+  // no abre nada más que este número.
+  if (peticion.method === 'GET' && direccion.searchParams.get('widget') === 'ventas-mes') {
+    const llave = peticion.headers.get('x-llave-widget') ?? direccion.searchParams.get('llave')
+    try {
+      return responder(await ventasDelMes(llave, llaveWidget, { ...entornoBase, cuentaId: null, sitio: SITIOS[0], cliente: clienteDe(peticion) }))
+    } catch (e) {
+      if (e instanceof ErrorDeDatos) return responder({ error: e.message }, e.codigo === 'demasiados_intentos' ? 429 : 403)
+      console.error('[widget]', e)
+      return responder({ error: 'No se pudo leer.' }, 500)
+    }
+  }
   if (peticion.method !== 'POST') return responder({ error: { codigo: 'datos_invalidos', mensaje: 'Método no permitido.' } }, 405)
   const aviso = new URL(peticion.url).searchParams.get('aviso')
   if (aviso === 'clip') return avisoDeClip(peticion, { ...entornoBase, cuentaId: null, sitio: SITIOS[0], cliente: null })

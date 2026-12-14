@@ -381,7 +381,7 @@ export async function registrarPagoEnLinea(cobroId: string, e: Entorno): Promise
  * el wifi del local también. Lo que frena es el bucle de un script, no a un
  * cliente. Sin dirección conocida no se limita (nunca castigar a ciegas).
  */
-const LIMITES = { apartar: 20, iniciarPago: 30 } as const
+const LIMITES = { apartar: 20, iniciarPago: 30, widget: 60 } as const
 const VENTANA_DE_LIMITE = 10 * 60_000
 
 async function frenar(e: Entorno, accion: keyof typeof LIMITES): Promise<void> {
@@ -398,6 +398,46 @@ async function frenar(e: Entorno, accion: keyof typeof LIMITES): Promise<void> {
   }
   if (n > LIMITES[accion]) {
     throw new ErrorDeDatos('demasiados_intentos', 'Hubo demasiados intentos desde tu conexión. Espera unos minutos e intenta de nuevo.')
+  }
+}
+
+// ─── El widget de ventas del mes ─────────────────────────────────────────
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+
+/** Compara sin cortar en la primera letra distinta: así el tiempo no delata cuánto se acertó. */
+function mismaLlave(a: string, b: string): boolean {
+  let distinto = a.length ^ b.length
+  for (let i = 0; i < Math.max(a.length, b.length); i++) distinto |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0)
+  return distinto === 0
+}
+
+/**
+ * Lo cobrado en el mes (desde el día 1 hasta hoy, en Sonora), para el widget
+ * del teléfono del negocio (desde el 14/12/2026).
+ *
+ * Va con su PROPIA llave (el secreto WIDGET_LLAVE, que pone el dueño en
+ * Supabase) y no con la sesión del panel: el widget no puede iniciar sesión,
+ * y esa llave solo abre este número, nada de reservas, clientes ni panel. El
+ * repositorio es público: sin llave, cualquiera que leyera el código sabría
+ * cuánto vende el negocio. Sin el secreto puesto, la consulta no existe.
+ */
+export async function ventasDelMes(llave: string | null, llaveEsperada: string | undefined, e: Entorno) {
+  if (!llaveEsperada) throw new ErrorDeDatos('no_permitido', 'El widget no está activado.')
+  // El mismo freno que lo público: que nadie pruebe llaves sin fin.
+  await frenar(e, 'widget')
+  if (!llave || !mismaLlave(llave, llaveEsperada)) throw new ErrorDeDatos('no_permitido', 'Llave inválida.')
+  const hoy = momentoDe(e.ahora()).fecha
+  const desde = `${hoy.slice(0, 8)}01`
+  const reservas = await e.repo.reservasConPagosEntre(new Date(instante(desde, 0)).toISOString(), new Date(instante(sumarDias(hoy, 1), 0)).toISOString())
+  const mes = op.cobradoEntre(reservas, desde, hoy)
+  return {
+    mes: MESES[Number(hoy.slice(5, 7)) - 1],
+    anio: Number(hoy.slice(0, 4)),
+    total: mes.total,
+    pagos: mes.pagos,
+    hoy: op.cobradoEntre(reservas, hoy, hoy).total,
+    actualizado: new Date(e.ahora()).toISOString(),
   }
 }
 

@@ -346,6 +346,26 @@ export function liberarPorRetraso(ctx: Contexto, r: Reserva, quien: string): Res
   return nueva
 }
 
+/**
+ * Lo cobrado entre dos fechas (incluidas), por la fecha de Sonora del PAGO y sin
+ * lo devuelto: la misma cuenta que la Caja, sumada. La usa el widget de ventas
+ * del mes, para que su número y la Caja siempre coincidan.
+ */
+export function cobradoEntre(reservas: readonly Reserva[], desde: string, hasta: string): { total: number; pagos: number } {
+  let total = 0
+  let pagos = 0
+  for (const r of reservas) {
+    for (const p of r.partes) {
+      if (!p.pago || p.pago.devuelto) continue
+      const fecha = momentoDe(Date.parse(p.pago.en)).fecha
+      if (fecha < desde || fecha > hasta) continue
+      total += p.monto
+      pagos++
+    }
+  }
+  return { total, pagos }
+}
+
 /** Pagos HECHOS ese día (fecha de Sonora del pago), para el cierre de caja. */
 export function pagosDelDia(reservas: readonly Reserva[], fecha: string): PagoDelDia[] {
   return reservas

@@ -191,6 +191,29 @@ ocupa el lugar de Clip si la función tiene `PAGOS_SIMULADOS=si`. Con la llave
 puesta, esa pantalla deja de funcionar aunque el secreto siga: si no,
 cualquiera confirmaría ahí un cobro que nunca pagó.
 
+## Widget de ventas del mes
+
+Desde el 14/12/2026, el teléfono del negocio puede leer lo cobrado en el mes
+con un widget. No pasa por el contrato (no es una pantalla del sitio): es una
+lectura directa a la Edge Function.
+
+```
+GET <SUPABASE_URL>/functions/v1/api?widget=ventas-mes
+x-llave-widget: <la llave>
+```
+
+Responde `{ "mes": "diciembre", "anio": 2026, "total": 48250, "pagos": 37,
+"hoy": 1630, "actualizado": "…" }`: lo cobrado del día 1 a hoy por fecha de
+pago y sin lo devuelto (la misma cuenta que la Caja, sumada), y lo de hoy.
+
+- Usa su **propia llave**, el secreto `WIDGET_LLAVE` de Supabase, que pone el
+  dueño. Esa llave solo abre este número: ni reservas, ni clientes, ni panel.
+  Sin el secreto puesto, la consulta responde 403. Con una llave equivocada,
+  403; muchos intentos desde la misma dirección, 429.
+- Si el widget no puede mandar encabezados, la llave va en la dirección
+  (`&llave=…`). Así queda en los registros de la plataforma: por eso no abre
+  nada más.
+
 ## Casos que la versión real debe pasar
 
 Son los de `src/datos/simulado.test.ts`, y **ya corren contra las dos
